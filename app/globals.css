@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #c99a1e;
+    --gold-light: #ddb135;
+    --ink: #1a1a1a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: #1a1a1a;
+  }
+
+  ::selection {
+    background-color: #f0de9d;
+    color: #1a1a1a;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold-500 hover:bg-gold-600 text-white font-medium px-5 py-2.5 rounded-lg transition-all duration-200 text-sm inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-ink-50 text-ink-950 font-medium px-5 py-2.5 rounded-lg border border-ink-200 transition-all duration-200 text-sm inline-flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply text-ink-600 hover:text-ink-950 hover:bg-ink-50 font-medium px-4 py-2 rounded-lg transition-all duration-200 text-sm inline-flex items-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-50 hover:bg-red-100 text-red-600 font-medium px-4 py-2 rounded-lg transition-all duration-200 text-sm inline-flex items-center gap-2;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 border border-ink-200 rounded-lg text-ink-950 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition-all duration-200 text-sm bg-white;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink-700 mb-1.5;
+  }
+
+  .card {
+    @apply bg-white border border-ink-100 rounded-xl overflow-hidden hover:shadow-md hover:border-ink-200 transition-all duration-200;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl font-bold text-ink-950;
+  }
+}
+
+/* Scrollbar stilizovanje */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6f6f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d1d1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* Skeleton animacija */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
